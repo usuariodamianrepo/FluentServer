@@ -213,7 +213,7 @@ namespace Clone.Web.Components.Pages.Admin.CostCenters
             try
             {
                 var findeds = await UnitOfWork.Repository<CostCenter>().Entities
-                    .Where(d => string.IsNullOrWhiteSpace(_NameSearch) || d.Name.Contains(_NameSearch))
+                    .Where(d => string.IsNullOrWhiteSpace(_NameSearch) || d.Name.ToUpper().Contains(_NameSearch.ToUpper()))
                     .OrderBy(d => d.Name)
                     .AsNoTracking()
                     .Take(_MaxRowsDefined)

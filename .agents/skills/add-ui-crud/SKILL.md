@@ -150,7 +150,7 @@ Create into de folder `src/Clone.Web.Components.Pages/{EntityPluralName}.razor` 
                 </FluentGridItem>
             </FluentGrid>
             <br />
-            <FluentStack id="toolbar-footer" HorizontalGap="6px">
+            <FluentStack id="toolbar-footer" HorizontalGap="6px" Padding="3px">
                 <FluentButton Title="Copy" IconStart="@(new Icons.Regular.Size20.Copy())" Appearance="ButtonAppearance.Default"
                               OnClick="OnCopyDetailsToClipboard">Copy</FluentButton>
                 <FluentButton Title="@SharedLocalizer["Common.Cancel"]" IconStart="@(new Icons.Regular.Size20.ArrowExit())" Appearance="ButtonAppearance.Default"

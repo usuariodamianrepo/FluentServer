@@ -214,9 +214,9 @@ namespace Clone.Web.Components.Pages.Admin.Companies
             try
             {
                 var findeds = await UnitOfWork.Repository<Company>().Entities
-                    .Where(d => string.IsNullOrWhiteSpace(_NameSearch) || d.Name.Contains(_NameSearch))
-                    .Where(d => string.IsNullOrWhiteSpace(_StreetAddressSearch) || d.StreetAddress!.Contains(_StreetAddressSearch))
-                    .Where(d => string.IsNullOrWhiteSpace(_PhoneNumberSearch) || d.PhoneNumber!.Contains(_PhoneNumberSearch))
+                    .Where(d => string.IsNullOrWhiteSpace(_NameSearch) || d.Name.ToUpper().Contains(_NameSearch.ToUpper()))
+                    .Where(d => string.IsNullOrWhiteSpace(_StreetAddressSearch) || d.StreetAddress!.ToUpper().Contains(_StreetAddressSearch.ToUpper()))
+                    .Where(d => string.IsNullOrWhiteSpace(_PhoneNumberSearch) || d.PhoneNumber!.ToUpper().Contains(_PhoneNumberSearch.ToUpper()))
                     .AsNoTracking()
                     .Take(_MaxRowsDefined)
                     .ToListAsync();
