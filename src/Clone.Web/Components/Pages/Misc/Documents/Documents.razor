@@ -19,7 +19,7 @@
 <PageTitle>@Localizer["Title"]</PageTitle>
 <FluentMessageBarProvider Section="@MESSAGEBAR_SECTION" Margin="@Margin.Vertical2" />
 <FluentDialogProvider />
-<FluentLabel Size="@LabelSize.Large">@Localizer["Label"]</FluentLabel>
+<h3>@Localizer["Label"]</h3>
 
 <FluentKeyCode OnKeyDown="@KeyDownHandler">
     <FluentStack HorizontalGap="6px" Wrap="true" Padding="5px 0 5px 0;">
@@ -42,13 +42,12 @@
     <FluentMultiSplitterPane Size="50%">
         <div style="display: table; table-layout: fixed; width: 100%;">
             <div style="overflow-x: auto;">
-                <FluentDataGrid @ref="_Grid" Items=@_Documents GridTemplateColumns="0.2fr 2fr 1fr 0.5fr 2fr 1fr 1.2fr" Style="min-width: max-content;">
+                <FluentDataGrid @ref="_Grid" Items=@_Documents GridTemplateColumns="0.2fr 2fr 0.7fr 0.5fr 1fr 1.2fr" Style="min-width: max-content;">
                     <ChildContent>
                         <PropertyColumn Title="@SharedLocalizer["Common.Id"]" Property="@(c => c.Id)" />
                         <PropertyColumn Title="@SharedLocalizer["Common.Title"]" Property="@(c => c.Title)" Sortable="true" />
-                        <PropertyColumn Title="@Localizer["Column.Published"]" Property="@(c => c.Published.ToDateHHmm())" />
+                        <PropertyColumn Title="@Localizer["Column.Published"]" Property="@(c => c.Published.ToDateHHmm())" Align="DataGridCellAlignment.Center" />
                         <PropertyColumn Title="@Localizer["Column.IsPublic"]" Property="@(c => c.IsPublic ? Localizer["Yes"] : Localizer["No"])" Align="DataGridCellAlignment.Center" />
-                        <PropertyColumn Title="@Localizer["URL"]" Property="@(c => c.URL)" />
                         <PropertyColumn Title="@Localizer["Column.DocumentType"]" Property="@(c => c.DocumentType.Name)" />
                         <TemplateColumn Title="@SharedLocalizer["Common.Actions"]" Align="@DataGridCellAlignment.Center">
                             <FluentButton Title="@SharedLocalizer["Common.Edit"]" Appearance="ButtonAppearance.Subtle" IconEnd="@(new Icons.Regular.Size20.Edit())" OnClick="@(() => OnEditClicked(context.Id))" />

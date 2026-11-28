@@ -25,7 +25,7 @@
 <PageTitle>@Localizer["Title"]</PageTitle>
 <FluentMessageBarProvider Section="@MESSAGEBAR_SECTION" Margin="@Margin.Vertical2" />
 <FluentDialogProvider />
-<FluentLabel Size="@LabelSize.Large">@Localizer["Label"]</FluentLabel>
+<h3>@Localizer["Label"]</h3>
 
 <FluentKeyCode OnKeyDown="@KeyDownHandler">
     <FluentStack Orientation="Orientation.Vertical" Padding="5px 0 5px 0;">
@@ -69,7 +69,7 @@
     <FluentMultiSplitterPane Size="50%">
         <div style="display: table; table-layout: fixed; width: 100%;">
             <div style="overflow-x: auto;">
-                <FluentDataGrid @ref="_Grid" Items=@_Receipts GridTemplateColumns="0.2fr 0.8fr 1fr 1fr 0.5fr 0.2fr 0.5fr 1fr" Style="min-width: max-content;">
+                <FluentDataGrid @ref="_Grid" Items=@_Receipts GridTemplateColumns="0.2fr 0.7fr 1fr 1fr 0.5fr 0.1fr 0.7fr 1fr" Style="min-width: max-content;">
                     <ChildContent>
                         <PropertyColumn Title="@SharedLocalizer["Common.Id"]" Property="@(c => c.Id)" />
                         <PropertyColumn Title="@Localizer["Date"]" Property="@(c => c.Date.ToDateHHmm())" Sortable="true" />
