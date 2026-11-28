@@ -11,11 +11,10 @@
 @using Microsoft.AspNetCore.Identity
 
 @inject AuthenticationStateProvider AuthenticationStateProvider
-@inject UserManager<ApplicationUser> UserManager
+@inject IUnitOfWork UnitOfWork
 @inject IJSRuntime JS
 @inject ILogger<Receipts> Logger
-@inject INotificationService NotificationService
-@inject IUnitOfWork UnitOfWork
+@inject UserManager<ApplicationUser> UserManager
 @inject IReceiptRepository ReceiptRepository
 @inject IStringLocalizer<SharedResource> SharedLocalizer
 @inject IStringLocalizer<Receipts> Localizer
@@ -25,6 +24,7 @@
 <PageTitle>@Localizer["Title"]</PageTitle>
 <FluentMessageBarProvider Section="@MESSAGEBAR_SECTION" Margin="@Margin.Vertical2" />
 <FluentDialogProvider />
+<FluentToastProvider />
 <h3>@Localizer["Label"]</h3>
 
 <FluentKeyCode OnKeyDown="@KeyDownHandler">

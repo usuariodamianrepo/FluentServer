@@ -71,16 +71,14 @@ namespace Clone.Web.Components.Pages.Admin.AdminUsers
                 await NotificationService.ShowErrorBarAsync(MESSAGEBAR_SECTION, title: Localizer["Error.UserNotSelected"]);
             }
             await JS.InvokeVoidAsync("navigator.clipboard.writeText", _ApplicationUser!.Email);
-            await NotificationService.ShowMessageBarAsync(options =>
+            await NotificationService.ShowToastAsync(options =>
             {
-                options.Section = MESSAGEBAR_SECTION;
-
-                options.Intent = MessageBarIntent.Info;
-                options.Layout = MessageBarLayout.SingleLine;
+                options.Intent = ToastIntent.Info;
+                options.Position = ToastPosition.TopEnd;
                 options.Title = Localizer["Message.EmailCopied", _ApplicationUser.Email ?? "NotEmail"];
                 options.AllowDismiss = true;
                 options.Lifetime = TimeSpan.FromSeconds(3);
-                options.ResultTiming = MessageBarResultTiming.Closed;
+                options.ResultTiming = ToastResultTiming.Closed;
             });
         }
 

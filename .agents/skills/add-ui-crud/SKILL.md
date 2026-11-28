@@ -18,16 +18,18 @@ Create into de folder `src/Clone.Web.Components.Pages/{EntityPluralName}.razor` 
 @using Microsoft.AspNetCore.Components.Authorization
 
 @inject AuthenticationStateProvider AuthenticationStateProvider
+@inject IUnitOfWork UnitOfWork
 @inject IJSRuntime JS
 @inject ILogger<{EntityPluralName}> Logger
-@inject INotificationService NotificationService
-@inject IUnitOfWork UnitOfWork
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+@inject IStringLocalizer<{EntityPluralName}> Localizer
 
 @attribute [Authorize(Roles = RD.RoleAdmin)]
 
 <PageTitle>{EntityPluralName}</PageTitle>
 <FluentMessageBarProvider Section="@MESSAGEBAR_SECTION" Margin="@Margin.Vertical2" />
 <FluentDialogProvider />
+<FluentToastProvider/>
 <h3>{EntityPluralName}</h3>
 
 <FluentKeyCode OnKeyDown="@KeyDownHandler">
@@ -241,7 +243,7 @@ namespace Clone.Web.Components.Pages
         {
             if (_{EntityPluralName}Details is null)
             {
-                await NotificationService.ShowErrorBarAsync(MESSAGEBAR_SECTION, title: "No {EntitySingularName} selected.");
+                await NotificationService.ShowErrorBarAsync(MESSAGEBAR_SECTION, title: Localizer["Message.NoSelection"]);
                 return;
             }
 
@@ -250,21 +252,20 @@ namespace Clone.Web.Components.Pages
                 var json = JsonSerializer.Serialize(_{EntityPluralName}Details, new JsonSerializerOptions { WriteIndented = true });
                 await JS.InvokeVoidAsync("navigator.clipboard.writeText", json);
 
-                await NotificationService.ShowMessageBarAsync(options =>
+                await NotificationService.ShowToastAsync(options =>
                 {
-                    options.Section = MESSAGEBAR_SECTION;
-                    options.Intent = MessageBarIntent.Info;
-                    options.Layout = MessageBarLayout.SingleLine;
-                    options.Title = $"{EntitySingularName} Id: {_{EntityPluralName}Details.Id} copied to clipboard!";
+                    options.Intent = ToastIntent.Info;
+                    options.Position = ToastPosition.TopEnd;
+                    options.Title = Localizer["Message.Copied", {_{EntityPluralName}Details.Id}];
                     options.AllowDismiss = true;
                     options.Lifetime = TimeSpan.FromSeconds(3);
-                    options.ResultTiming = MessageBarResultTiming.Closed;
+                    options.ResultTiming = ToastResultTiming.Closed;
                 });
             }
             catch (JSException ex)
             {
                 Logger.LogError(ex, "Error copying {EntitySingularName} {Id} to clipboard.", _{EntityPluralName}Details.Id);
-                await NotificationService.ShowErrorBarAsync(MESSAGEBAR_SECTION, title: "Could not copy the content to the clipboard.");
+                await NotificationService.ShowErrorBarAsync(MESSAGEBAR_SECTION, title: Localizer["Error.Copy"]);
             }
         }
 

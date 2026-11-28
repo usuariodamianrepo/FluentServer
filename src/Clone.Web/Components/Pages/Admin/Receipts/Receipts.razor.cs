@@ -95,15 +95,14 @@ namespace Clone.Web.Components.Pages.Admin.Receipts
                 var json = JsonSerializer.Serialize(_ReceiptDetails, new JsonSerializerOptions { WriteIndented = true });
                 await JS.InvokeVoidAsync("navigator.clipboard.writeText", json);
 
-                await NotificationService.ShowMessageBarAsync(options =>
+                await NotificationService.ShowToastAsync(options =>
                 {
-                    options.Section = MESSAGEBAR_SECTION;
-                    options.Intent = MessageBarIntent.Info;
-                    options.Layout = MessageBarLayout.SingleLine;
+                    options.Intent = ToastIntent.Info;
+                    options.Position = ToastPosition.TopEnd;
                     options.Title = Localizer["Message.Copied", _ReceiptDetails.Id];
                     options.AllowDismiss = true;
                     options.Lifetime = TimeSpan.FromSeconds(3);
-                    options.ResultTiming = MessageBarResultTiming.Closed;
+                    options.ResultTiming = ToastResultTiming.Closed;
                 });
             }
             catch (JSException ex)
