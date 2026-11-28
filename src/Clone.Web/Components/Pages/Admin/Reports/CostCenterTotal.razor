@@ -20,7 +20,7 @@
 <PageTitle>@Localizer["Title"]</PageTitle>
 <FluentMessageBarProvider Section="@MESSAGEBAR_SECTION" Margin="@Margin.Vertical2" />
 <FluentDialogProvider />
-<FluentLabel Size="@LabelSize.Large">@Localizer["Label"]</FluentLabel>
+<h3>@Localizer["Label"]</h3>
 
 <FluentKeyCode OnKeyDown="@KeyDownHandler">
     <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="4">
@@ -99,7 +99,7 @@
         }
         catch (Exception ex)
         {
-            Logger.LogError(ex, "Error searching CostCenterTotal.");
+            Logger.LogError(ex, "Error searching Report CostCenterTotal.");
             await NotificationService.ShowErrorBarAsync(MESSAGEBAR_SECTION, title: Localizer["Error.Search"]);
         }
         finally

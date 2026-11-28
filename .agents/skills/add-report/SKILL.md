@@ -30,7 +30,7 @@ Create into de folder `src/Clone.Web.Components.Pages/Admin/Reports/{EntityName}
 <PageTitle>@Localizer["Title"]</PageTitle>
 <FluentMessageBarProvider Section="@MESSAGEBAR_SECTION" Margin="@Margin.Vertical2" />
 <FluentDialogProvider />
-<FluentLabel Size="@LabelSize.Large">@Localizer["Label"]</FluentLabel>
+<h3>@Localizer["Label"]</h3>
 
 <FluentKeyCode OnKeyDown="@KeyDownHandler">
     <FluentStack Orientation="Orientation.Horizontal" HorizontalGap="4">

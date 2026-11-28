@@ -31,7 +31,7 @@ AS $BODY$
         COUNT(r."Id"),
         SUM(r."Amount")
     FROM public."vReceipts" r
-    WHERE r."CompanyId" IS NOT NULL
+    WHERE r."CompanyId" NOT NULL
       AND r."Amount" > 0
       AND r."Date" BETWEEN p_date_from AND p_date_to
     GROUP BY r."CostCenterId", r."CostCenterName";

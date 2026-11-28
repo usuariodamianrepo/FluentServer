@@ -28,7 +28,7 @@ Create into de folder `src/Clone.Web.Components.Pages/{EntityPluralName}.razor` 
 <PageTitle>{EntityPluralName}</PageTitle>
 <FluentMessageBarProvider Section="@MESSAGEBAR_SECTION" Margin="@Margin.Vertical2" />
 <FluentDialogProvider />
-<FluentLabel Size="@LabelSize.Large">{EntityPluralName}</FluentLabel>
+<h3>{EntityPluralName}</h3>
 
 <FluentKeyCode OnKeyDown="@KeyDownHandler">
     <FluentStack HorizontalGap="6px" Wrap="true" Padding="5px 0 5px 0;">

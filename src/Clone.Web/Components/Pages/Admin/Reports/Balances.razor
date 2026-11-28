@@ -1,5 +1,4 @@
 ﻿@page "/reports/balances"
-@rendermode InteractiveServer
 
 @using Clone.DataAccess.Repositories.IRepository
 @using Clone.Models.Dtos
@@ -8,6 +7,7 @@
 @using Microsoft.AspNetCore.Components.Authorization
 
 @inject AuthenticationStateProvider AuthenticationStateProvider
+@inject ILogger<Balances> Logger
 @inject IUnitOfWork UnitOfWork
 @inject IStringLocalizer<SharedResource> SharedLocalizer
 @inject IStringLocalizer<Balances> Localizer
@@ -16,7 +16,8 @@
 
 <PageTitle>@Localizer["Title"]</PageTitle>
 <h3>@Localizer["Header"]</h3>
-<h6>@Localizer["Balance"]: @_TotalDebts.ToMoney()</h6>
+
+<h6 style="padding: 3px;">@Localizer["Balance"]: @_TotalDebts.ToMoney()</h6>
 <FluentGrid Justify="JustifyContent.FlexStart" Spacing="1" Padding="3px">
     <FluentGridItem Xs="6" Sm="6">
         <h6>@Localizer["Customers"]: @_TotalCustomersDebts.ToMoney()</h6>
@@ -75,16 +76,28 @@
 
     protected override async Task OnInitializedAsync()
     {
-        var resp = await UnitOfWork.BalancesReportAsync();
-        _Debts = resp.AsQueryable();
-        _Customers = resp.Where(d => d.CompanyId == null).AsQueryable();
-        _Providers = resp.Where(d => d.CompanyId != null).AsQueryable();
+        await SearchData();
+    }
 
-        _TotalCustomers = _Customers.Count();
-        _TotalProviders = _Providers.Count();
+    private async Task SearchData()
+    {
+        try
+        {
+            var resp = await UnitOfWork.BalancesReportAsync();
+            _Debts = resp.AsQueryable();
+            _Customers = resp.Where(d => d.CompanyId == null).AsQueryable();
+            _Providers = resp.Where(d => d.CompanyId != null).AsQueryable();
 
-        _TotalDebts = _Debts.Sum(d => d.Total);
-        _TotalCustomersDebts = _Customers.Sum(d => d.Total);
-        _TotalProvidersDebts = _Providers.Sum(d => d.Total);
+            _TotalCustomers = _Customers.Count();
+            _TotalProviders = _Providers.Count();
+
+            _TotalDebts = _Debts.Sum(d => d.Total);
+            _TotalCustomersDebts = _Customers.Sum(d => d.Total);
+            _TotalProvidersDebts = _Providers.Sum(d => d.Total);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "An error occurred while fetching Report Balances data.");
+        }
     }
 }
