@@ -71,15 +71,8 @@ namespace Clone.Web.Components.Pages.Admin.AdminUsers
                 await NotificationService.ShowErrorBarAsync(MESSAGEBAR_SECTION, title: Localizer["Error.UserNotSelected"]);
             }
             await JS.InvokeVoidAsync("navigator.clipboard.writeText", _ApplicationUser!.Email);
-            await NotificationService.ShowToastAsync(options =>
-            {
-                options.Intent = ToastIntent.Info;
-                options.Position = ToastPosition.TopEnd;
-                options.Title = Localizer["Message.EmailCopied", _ApplicationUser.Email ?? "NotEmail"];
-                options.AllowDismiss = true;
-                options.Lifetime = TimeSpan.FromSeconds(3);
-                options.ResultTiming = ToastResultTiming.Closed;
-            });
+
+            await NotificationService.ShowInfoToastAsync(Localizer["Message.EmailCopied", _ApplicationUser.Email ?? "NotEmail"], lifetime: 3);
         }
 
         private async Task OnLockUnlockClicked(UserBySearchDto context)

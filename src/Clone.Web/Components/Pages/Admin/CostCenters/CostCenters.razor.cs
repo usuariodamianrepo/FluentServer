@@ -71,15 +71,7 @@ namespace Clone.Web.Components.Pages.Admin.CostCenters
                 var json = JsonSerializer.Serialize(_CostCenterDetails, new JsonSerializerOptions { WriteIndented = true });
                 await JS.InvokeVoidAsync("navigator.clipboard.writeText", json);
 
-                await NotificationService.ShowToastAsync(options =>
-                {
-                    options.Intent = ToastIntent.Info;
-                    options.Position = ToastPosition.TopEnd;
-                    options.Title = Localizer["Message.Copied", _CostCenterDetails.Id];
-                    options.AllowDismiss = true;
-                    options.Lifetime = TimeSpan.FromSeconds(3);
-                    options.ResultTiming = ToastResultTiming.Closed;
-                });
+                await NotificationService.ShowInfoToastAsync(Localizer["Message.Copied", _CostCenterDetails.Id], lifetime: 3);
             }
             catch (JSException ex)
             {

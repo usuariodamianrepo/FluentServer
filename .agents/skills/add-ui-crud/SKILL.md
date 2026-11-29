@@ -125,9 +125,9 @@ Create into de folder `src/Clone.Web.Components.Pages/{EntityPluralName}.razor` 
     </FluentMultiSplitterPane>
 
     <FluentMultiSplitterPane Collapsed="_CollapsedDetails" Size="25%">
-        <FluentLabel Size="@LabelSize.Large">Details - Id: @(_{EntityPluralName}Details?.Id)</FluentLabel>
+        <FluentLabel Size="@LabelSize.Large">Details - Id: @(_{EntitySingularName}Details?.Id)</FluentLabel>
         <FluentDivider />
-        @if (_{EntityPluralName}Details != null)
+        @if (_{EntitySingularName}Details != null)
         {
             <FluentGrid Justify="JustifyContent.FlexStart" Padding="4px">
 			{SPECIAL_CASE: for each entity property repeat this little code with the property name
@@ -139,16 +139,16 @@ Create into de folder `src/Clone.Web.Components.Pages/{EntityPluralName}.razor` 
                     Audit Information
                 </FluentDivider>
                 <FluentGridItem Xs="12" Sm="12">
-                    <b>InsertDate:</b> @(_{EntityPluralName}Details.InsertDate.ConvertToShow().ToDateHHmmss())
+                    <b>InsertDate:</b> @(_{EntitySingularName}Details.InsertDate.ConvertToShow().ToDateHHmmss())
                 </FluentGridItem>
                 <FluentGridItem Xs="12" Sm="12">
-                    <b>InsertUser:</b> @(_{EntityPluralName}Details.InsertUser)
+                    <b>InsertUser:</b> @(_{EntitySingularName}Details.InsertUser)
                 </FluentGridItem>
                 <FluentGridItem Xs="12" Sm="12">
-                    <b>UpdateDate:</b> @(_{EntityPluralName}Details.UpdateDate?.ConvertToShow().ToDateHHmmss())
+                    <b>UpdateDate:</b> @(_{EntitySingularName}Details.UpdateDate?.ConvertToShow().ToDateHHmmss())
                 </FluentGridItem>
                 <FluentGridItem Xs="12" Sm="12">
-                    <b>UpdateUser:</b> @(_{EntityPluralName}Details.UpdateUser)
+                    <b>UpdateUser:</b> @(_{EntitySingularName}Details.UpdateUser)
                 </FluentGridItem>
             </FluentGrid>
             <br />
@@ -186,7 +186,7 @@ namespace Clone.Web.Components.Pages
         private FluentDataGrid<{EntitySingularName}>? _Grid;
 
         private {EntitySingularName} _{EntitySingularName} { get; set; } = new();
-        private {EntitySingularName} _{EntityPluralName}Details { get; set; } = new();
+        private {EntitySingularName} _{EntitySingularName}Details { get; set; } = new();
         private IQueryable<{EntitySingularName}>? _{EntityPluralName} { get; set; }
 
 		{SPECIAL_CASE: for each entity property repeat this little code with the property name
@@ -241,7 +241,7 @@ namespace Clone.Web.Components.Pages
 
         private async Task OnCopyDetailsToClipboard()
         {
-            if (_{EntityPluralName}Details is null)
+            if (_{EntitySingularName}Details is null)
             {
                 await NotificationService.ShowErrorBarAsync(MESSAGEBAR_SECTION, title: Localizer["Message.NoSelection"]);
                 return;
@@ -249,22 +249,15 @@ namespace Clone.Web.Components.Pages
 
             try
             {
-                var json = JsonSerializer.Serialize(_{EntityPluralName}Details, new JsonSerializerOptions { WriteIndented = true });
+                var json = JsonSerializer.Serialize(_{EntitySingularName}Details, new JsonSerializerOptions { WriteIndented = true });
                 await JS.InvokeVoidAsync("navigator.clipboard.writeText", json);
 
+				await NotificationService.ShowInfoToastAsync(Localizer["Message.Copied", {_{EntitySingularName}Details.Id}], lifetime: 3);
                 await NotificationService.ShowToastAsync(options =>
-                {
-                    options.Intent = ToastIntent.Info;
-                    options.Position = ToastPosition.TopEnd;
-                    options.Title = Localizer["Message.Copied", {_{EntityPluralName}Details.Id}];
-                    options.AllowDismiss = true;
-                    options.Lifetime = TimeSpan.FromSeconds(3);
-                    options.ResultTiming = ToastResultTiming.Closed;
-                });
             }
             catch (JSException ex)
             {
-                Logger.LogError(ex, "Error copying {EntitySingularName} {Id} to clipboard.", _{EntityPluralName}Details.Id);
+                Logger.LogError(ex, "Error copying {EntitySingularName} {Id} to clipboard.", _{EntitySingularName}Details.Id);
                 await NotificationService.ShowErrorBarAsync(MESSAGEBAR_SECTION, title: Localizer["Error.Copy"]);
             }
         }
@@ -315,7 +308,7 @@ namespace Clone.Web.Components.Pages
                 return;
             }
 
-            _{EntityPluralName}Details = toDetails;
+            _{EntitySingularName}Details = toDetails;
             _CollapsedDetails = false;
         }
 
