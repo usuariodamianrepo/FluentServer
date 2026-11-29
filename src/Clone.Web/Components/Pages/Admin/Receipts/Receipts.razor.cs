@@ -167,7 +167,8 @@ namespace Clone.Web.Components.Pages.Admin.Receipts
                 var newReceipt = await ReceiptRepository.GenerateAgainstAsync(toGenerate.Id, authState.User, dialogReceipt.Amount);
                 await UnitOfWork.Repository<Receipt>().AddAsync(newReceipt);
                 await UnitOfWork.SaveAsync();
-                await NotificationService.ShowWarningBarAsync(MESSAGEBAR_SECTION, title: Localizer["Info.ReceiptGenerated", newReceipt.Id]);
+
+                await NotificationService.ShowSuccessToastAsync(Localizer["Info.ReceiptGenerated", newReceipt.Id], lifetime: 3);
                 await SearchData();
             }
             catch (DbUpdateConcurrencyException ex)
