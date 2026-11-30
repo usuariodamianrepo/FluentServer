@@ -29,7 +29,7 @@
         <FluentTextInput @bind-Value=_PhoneNumberSearch Placeholder="@SharedLocalizer["Common.PhoneNumber"]" TextInputType="TextInputType.Search" Maxlength=10 AutoComplete="off" Autofocus="true" />
         <FluentButton Title="@(_IsMaxSearch?
                                         SharedLocalizer["Warning.Search", _MaxRowsDefined] :
-                                SharedLocalizer["Common.Search"])"
+                        SharedLocalizer["Common.Search"])"
                       IconStart="@(_IsMaxSearch ?
                                         new Icons.Regular.Size20.DatabaseSearch().WithColor(Color.Error) :
                                         new Icons.Regular.Size20.DatabaseSearch())"
@@ -114,15 +114,14 @@
                                       @bind-Value="@_RoleSelected"
                                       @onchange="OnRoleChangedChangeEvent" />
                     </FluentGridItem>
-                    <FluentGridItem Xs="12" Sm="12">
+                    <FluentGridItem Xs="12" Sm="12" hidden="@_CompaniesSelectHidden">
                         <FluentSelect Label="@SharedLocalizer["Common.Company"]"
                                       Placeholder="@SharedLocalizer["Common.SelectCompany"]"
                                       Items="@_CompaniesSelect"
                                       OptionText="@(i => i.Name)"
                                       OptionValue="@(i => i.Id)"
                                       Width="100%"
-                                      @bind-Value="@_ApplicationUser.CompanyId"
-                                      hidden="@_CompaniesSelectHidden" />
+                                      @bind-Value="@_ApplicationUser.CompanyId" />
                     </FluentGridItem>
                 </FluentGrid>
                 <FluentStack id="toolbar-footer" HorizontalGap="6px" Padding="3px">
